@@ -1,0 +1,22 @@
+# Copy this file to terraform.tfvars and update with your values
+# terraform.tfvars is gitignored and should not be committed
+
+aws_region  = "us-east-1"
+project_name = "ab-test-website"
+
+# IMPORTANT: S3 bucket names must be globally unique!
+# Change this to something unique like: "my-ab-test-website-12345"
+bucket_name = "my-ab-test-website-UNIQUE-NAME-HERE"
+
+# Optional: Custom domain aliases (requires ACM certificate)
+# cloudfront_aliases = ["example.com", "www.example.com"]
+# acm_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/..."
+
+# Optional: Custom tags
+# tags = {
+#   Project     = "A/B Testing"
+#   Environment = "Production"
+#   ManagedBy   = "Terraform"
+#   Owner       = "YourTeam"
+# }
+
