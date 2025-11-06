@@ -1,48 +1,70 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import Button from '../components/Button'
-import Card from '../components/Card'
 
 export default function VersionB() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-red-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
-      <div className="container mx-auto px-4 py-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Welcome to Version B
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300">
-              This is the B version of our A/B test
+    <div className="min-h-screen bg-pink-400">
+      <div className="container mx-auto px-6 py-12">
+        <div className="max-w-3xl mx-auto">
+          {/* Header */}
+          <div className="mb-8">
+            <div className="bg-green-400 border-4 border-black p-8 shadow-brutal">
+              <div className="text-sm font-bold mb-4 uppercase tracking-wider">
+                A/B Test - Version B
+              </div>
+              <h1 className="text-6xl md:text-7xl font-black text-black mb-4 leading-tight">
+                YOU'RE VIEWING<br />VERSION B
+              </h1>
+              <p className="text-xl font-bold text-black">
+                Part of an A/B testing experiment
+              </p>
+            </div>
+          </div>
+
+          {/* A/B Test Info */}
+          <div className="bg-white border-4 border-black p-8 mb-8 shadow-brutal">
+            <p className="text-lg font-bold text-black mb-6 leading-relaxed">
+              You've been randomly assigned to Version B of this A/B test. Your assignment is stored in a cookie to ensure consistency across visits.
             </p>
+            <div className="space-y-3">
+              <div className="bg-gray-100 border-2 border-black p-3">
+                <p className="text-sm font-bold text-black">
+                  Cookie: <code className="bg-green-300 px-2 py-1 border-2 border-black">ab-test-group=B</code>
+                </p>
+              </div>
+              <div className="bg-gray-100 border-2 border-black p-3">
+                <p className="text-sm font-bold text-black">
+                  Override: <code className="bg-green-300 px-2 py-1 border-2 border-black">?version=A</code>
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <Card
-              title="Enhanced Features"
-              description="Discover our redesigned interface with enhanced visual appeal and functionality."
-            />
-            <Card
-              title="Innovation"
-              description="Cutting-edge design patterns that push the boundaries of web experiences."
-            />
-          </div>
-
-          <div className="flex justify-center gap-4">
+          {/* CTA */}
+          <div className="bg-white border-4 border-black p-8 shadow-brutal">
             <Dialog.Root>
               <Dialog.Trigger asChild>
-                <Button variant="primary">Get Started</Button>
+                <Button className="w-full">ABOUT THIS TEST</Button>
               </Dialog.Trigger>
               <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 bg-black/50" />
-                <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 max-w-md w-full">
-                  <Dialog.Title className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
-                    Version B Details
+                <Dialog.Overlay className="fixed inset-0 bg-black/60" />
+                <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-green-400 border-4 border-black shadow-brutal-lg p-8 max-w-lg w-full">
+                  <Dialog.Title className="text-3xl font-black text-black mb-6 uppercase">
+                    A/B Testing Explained
                   </Dialog.Title>
-                  <Dialog.Description className="text-gray-600 dark:text-gray-300 mb-6">
-                    This is version B of the A/B test. It features a bold, vibrant design with enhanced visual elements.
+                  <Dialog.Description className="text-black font-bold space-y-4 mb-8 leading-relaxed">
+                    <p>
+                      A/B testing compares two versions of a webpage to determine which performs better. You're currently viewing Version B.
+                    </p>
+                    <p>
+                      Your assignment is stored in a cookie, so you'll see the same version on future visits. This ensures consistent test results.
+                    </p>
+                    <p className="text-sm">
+                      This test is powered by AWS CloudFront Functions at the edge for instant redirects.
+                    </p>
                   </Dialog.Description>
                   <Dialog.Close asChild>
-                    <Button variant="secondary">Close</Button>
+                    <Button variant="secondary" className="w-full">CLOSE</Button>
                   </Dialog.Close>
                 </Dialog.Content>
               </Dialog.Portal>

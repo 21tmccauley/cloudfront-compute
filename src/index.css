@@ -3,28 +3,42 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.2;
+  font-weight: 700;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: light;
+  color: #000000;
+  background-color: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #ffffff;
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+/* Neobrutalist shadow utility */
+@layer utilities {
+  .shadow-brutal {
+    box-shadow: 8px 8px 0px 0px #000000;
+  }
+  .shadow-brutal-sm {
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+  .shadow-brutal-lg {
+    box-shadow: 12px 12px 0px 0px #000000;
+  }
 }
 

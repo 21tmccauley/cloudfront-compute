@@ -1,10 +1,10 @@
 export default function Card({ title, description }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-      <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3">
+    <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 transition-all duration-300">
+      <h3 className="text-xl font-light text-white mb-4 tracking-tight">
         {title}
       </h3>
-      <p className="text-gray-600 dark:text-gray-300">
+      <p className="text-white/70 font-light leading-relaxed">
         {description}
       </p>
     </div>

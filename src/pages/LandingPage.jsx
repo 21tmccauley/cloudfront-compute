@@ -51,34 +51,40 @@ export default function LandingPage() {
 
   // Show navigation for manual testing (in case redirect doesn't work)
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
-      <div className="text-center">
+    <div className="min-h-screen bg-purple-400 flex items-center justify-center px-6">
+      <div className="text-center max-w-lg mx-auto">
         {redirecting ? (
-          <>
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
-            <p className="text-gray-600 dark:text-gray-300">Redirecting...</p>
-          </>
+          <div className="bg-white border-4 border-black p-16 shadow-brutal">
+            <div className="animate-spin rounded-full h-16 w-16 border-4 border-black border-t-transparent mx-auto mb-8"></div>
+            <p className="text-black text-xl font-black uppercase">Redirecting...</p>
+          </div>
         ) : (
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8 max-w-md">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-              A/B Test Landing Page
+          <div className="bg-white border-4 border-black p-12 shadow-brutal">
+            <h1 className="text-5xl md:text-6xl font-black text-black mb-4 uppercase leading-tight">
+              A/B Testing
             </h1>
-            <p className="text-gray-600 dark:text-gray-300 mb-6">
-              In production, CloudFront handles the redirect. For testing:
+            <p className="text-lg font-bold text-black mb-8">
+              Compare two versions to measure performance
             </p>
-            <div className="flex flex-col gap-3">
+            <div className="space-y-4 mb-8">
               <Button 
                 variant="primary" 
                 onClick={() => window.location.href = '/versionA.html'}
+                className="w-full"
               >
-                Go to Version A
+                VIEW VERSION A
               </Button>
               <Button 
-                variant="secondary" 
+                variant="primary" 
                 onClick={() => window.location.href = '/versionB.html'}
+                className="w-full"
               >
-                Go to Version B
+                VIEW VERSION B
               </Button>
+            </div>
+            <div className="text-xs font-bold text-black space-y-1 bg-gray-100 border-2 border-black p-4">
+              <p>CloudFront Functions handle automatic redirects</p>
+              <p>Cookie-based assignment ensures consistency</p>
             </div>
           </div>
         )}
