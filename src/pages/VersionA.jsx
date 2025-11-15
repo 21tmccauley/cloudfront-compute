@@ -40,6 +40,27 @@ export default function VersionA() {
             </div>
           </div>
 
+          {/* Navigation */}
+          <div className="bg-white border-4 border-black p-6 mb-6 shadow-brutal">
+            <h3 className="text-xl font-black text-black mb-4 uppercase">Other Demos</h3>
+            <div className="space-y-3">
+              <Button 
+                variant="secondary" 
+                onClick={() => window.location.href = '/cloudbrute.html'}
+                className="w-full"
+              >
+                View CloudBrute Demo
+              </Button>
+              <Button 
+                variant="secondary" 
+                onClick={() => window.location.href = '/versionB.html'}
+                className="w-full"
+              >
+                View Version B
+              </Button>
+            </div>
+          </div>
+
           {/* CTA */}
           <div className="bg-white border-4 border-black p-8 shadow-brutal">
             <Dialog.Root>

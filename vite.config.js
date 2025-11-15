@@ -12,6 +12,7 @@ export default defineConfig({
         main: resolve(fileURLToPath(new URL('.', import.meta.url)), 'index.html'),
         versionA: resolve(fileURLToPath(new URL('.', import.meta.url)), 'versionA.html'),
         versionB: resolve(fileURLToPath(new URL('.', import.meta.url)), 'versionB.html'),
+        cloudbrute: resolve(fileURLToPath(new URL('.', import.meta.url)), 'cloudbrute.html'),
       },
     },
   },

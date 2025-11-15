@@ -37,3 +37,29 @@ variable "tags" {
   }
 }
 
+variable "cloudbrute_demo_buckets" {
+  description = "Map of S3 buckets to create for CloudBrute demonstration. Buckets should use predictable naming patterns."
+  type = map(object({
+    prefix      = string  # Prefix like "dev", "test", "staging"
+    public      = bool
+    add_content = bool
+  }))
+  default = {
+    "dev-bucket" = {
+      prefix      = "dev"
+      public      = true
+      add_content = true
+    }
+    "test-bucket" = {
+      prefix      = "test"
+      public      = true
+      add_content = true
+    }
+    "staging-bucket" = {
+      prefix      = "staging"
+      public      = false  # Private but listable - shows different results
+      add_content = true
+    }
+  }
+}
+

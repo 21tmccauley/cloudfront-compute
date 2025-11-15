@@ -43,6 +43,10 @@ This directory contains Terraform configuration to provision the complete AWS in
    ```
 
 5. **Deploy your website:**
+   
+   Terraform automatically builds and deploys your website on `terraform apply`. No manual steps needed!
+   
+   **Manual deployment** (if not using Terraform automation):
    ```bash
    # From project root
    npm run build

@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 5.0"
     }
+    null = {
+      source  = "hashicorp/null"
+      version = "~> 3.0"
+    }
   }
 }
 
@@ -162,9 +166,9 @@ data "aws_iam_policy_document" "s3_policy" {
       identifiers = ["cloudfront.amazonaws.com"]
     }
 
-    actions = "s3:GetObject"
+    actions = ["s3:GetObject"]
 
-    resources = "${aws_s3_bucket.website.arn}/*"
+    resources = ["${aws_s3_bucket.website.arn}/*"]
 
     condition {
       test     = "StringEquals"
@@ -177,5 +181,139 @@ data "aws_iam_policy_document" "s3_policy" {
 resource "aws_s3_bucket_policy" "website" {
   bucket = aws_s3_bucket.website.id
   policy = data.aws_iam_policy_document.s3_policy.json
+}
+
+# Build and deploy website files to S3
+resource "null_resource" "deploy_website" {
+  depends_on = [
+    aws_s3_bucket.website,
+    aws_s3_bucket_policy.website,
+    aws_cloudfront_distribution.website
+  ]
+
+  triggers = {
+    # Rebuild when these files change
+    ab_test_function = filemd5("${path.module}/../ab_test_function.js")
+    package_json     = filemd5("${path.module}/../package.json")
+    # Rebuild on every apply (you can remove this for conditional builds)
+    always_run = timestamp()
+  }
+
+  provisioner "local-exec" {
+    command = <<-EOT
+      echo "Building website..."
+      cd ${path.module}/..
+      if (-not (Test-Path node_modules)) {
+        npm install
+      }
+      npm run build
+      echo "Uploading website files to S3 bucket: ${aws_s3_bucket.website.id}..."
+      aws s3 sync dist/ s3://${aws_s3_bucket.website.id} --delete --region ${var.aws_region}
+      echo "Website deployment complete!"
+    EOT
+
+    interpreter = ["PowerShell", "-Command"]
+  }
+
+  provisioner "local-exec" {
+    when    = destroy
+    command = <<-EOT
+      echo "Skipping cleanup of S3 bucket contents on destroy"
+    EOT
+
+    interpreter = ["PowerShell", "-Command"]
+  }
+}
+
+# Additional S3 buckets for CloudBrute demonstration
+# These buckets have predictable names that CloudBrute can discover
+
+locals {
+  cloudbrute_bucket_names = {
+    for k, v in var.cloudbrute_demo_buckets : k => "${v.prefix}-${var.bucket_name}"
+  }
+}
+
+resource "aws_s3_bucket" "cloudbrute_demo" {
+  for_each = var.cloudbrute_demo_buckets
+  
+  bucket = local.cloudbrute_bucket_names[each.key]
+  
+  tags = merge(var.tags, {
+    Name        = local.cloudbrute_bucket_names[each.key]
+    Purpose     = "CloudBrute Demo"
+    Environment = "Demo"
+  })
+}
+
+# Make some buckets publicly readable for demo purposes
+resource "aws_s3_bucket_public_access_block" "cloudbrute_demo_public" {
+  for_each = { 
+    for k, v in aws_s3_bucket.cloudbrute_demo : k => v 
+    if try(var.cloudbrute_demo_buckets[k].public, false) 
+  }
+  
+  bucket = each.value.id
+  
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
+}
+
+# Public read policy for demo buckets
+resource "aws_s3_bucket_policy" "cloudbrute_demo_public" {
+  for_each = { 
+    for k, v in aws_s3_bucket.cloudbrute_demo : k => v 
+    if try(var.cloudbrute_demo_buckets[k].public, false) 
+  }
+  
+  bucket = each.value.id
+  
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "PublicReadGetObject"
+        Effect    = "Allow"
+        Principal = "*"
+        Action    = "s3:GetObject"
+        Resource  = "${each.value.arn}/*"
+      }
+    ]
+  })
+  
+  depends_on = [aws_s3_bucket_public_access_block.cloudbrute_demo_public]
+}
+
+# Add sample files to demo buckets
+resource "aws_s3_object" "cloudbrute_demo_content" {
+  for_each = { 
+    for k, v in aws_s3_bucket.cloudbrute_demo : k => v 
+    if try(var.cloudbrute_demo_buckets[k].add_content, false) 
+  }
+  
+  bucket       = each.value.id
+  key          = "index.html"
+  content      = <<-EOF
+    <!DOCTYPE html>
+    <html>
+    <head><title>CloudBrute Demo - ${each.value.id}</title></head>
+    <body style="font-family: Arial, sans-serif; padding: 40px; background: #f0f0f0;">
+      <div style="max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <h1 style="color: #d32f2f;">🎯 CloudBrute Found This Bucket!</h1>
+        <h2>Bucket: ${each.value.id}</h2>
+        <p>This bucket was discovered using CloudBrute enumeration.</p>
+        <p><strong>Congratulations!</strong> You successfully used CloudBrute to find an exposed S3 bucket.</p>
+        <hr style="margin: 30px 0;">
+        <p style="color: #666; font-size: 14px;">
+          This is a demonstration bucket created for CloudBrute testing. 
+          In a real scenario, discovering publicly accessible buckets could reveal sensitive information.
+        </p>
+      </div>
+    </body>
+    </html>
+  EOF
+  content_type = "text/html"
 }
 
