@@ -1,5 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import Button from '../components/Button'
+import { goToHome } from '../utils/navigation'
 
 export default function VersionB() {
   return (
@@ -42,14 +43,21 @@ export default function VersionB() {
 
           {/* Navigation */}
           <div className="bg-white border-4 border-black p-6 mb-6 shadow-brutal">
-            <h3 className="text-xl font-black text-black mb-4 uppercase">Other Demos</h3>
+            <h3 className="text-xl font-black text-black mb-4 uppercase">Navigation</h3>
             <div className="space-y-3">
               <Button 
-                variant="secondary" 
-                onClick={() => window.location.href = '/cloudbrute.html'}
+                variant="primary" 
+                onClick={() => window.location.href = '/edge-computing.html'}
                 className="w-full"
               >
-                View CloudBrute Demo
+                ← Learn About Edge Computing
+              </Button>
+              <Button 
+                variant="secondary" 
+                onClick={goToHome}
+                className="w-full"
+              >
+                Back to Home
               </Button>
               <Button 
                 variant="secondary" 
@@ -57,6 +65,20 @@ export default function VersionB() {
                 className="w-full"
               >
                 View Version A
+              </Button>
+              <Button 
+                variant="secondary" 
+                onClick={() => window.location.href = '/infrastructure.html'}
+                className="w-full"
+              >
+                View AWS Infrastructure
+              </Button>
+              <Button 
+                variant="secondary" 
+                onClick={() => window.location.href = '/cloudbrute.html'}
+                className="w-full"
+              >
+                CloudBrute Demo
               </Button>
             </div>
           </div>
