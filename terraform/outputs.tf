@@ -54,29 +54,3 @@ output "deployment_instructions" {
   EOT
 }
 
-output "cloudbrute_demo_buckets" {
-  description = "List of demo bucket names for CloudBrute scanning"
-  value = {
-    for k, v in aws_s3_bucket.cloudbrute_demo : k => {
-      name = v.id
-      arn  = v.arn
-      url  = "https://${v.id}.s3.amazonaws.com"
-    }
-  }
-}
-
-output "cloudbrute_scan_hints" {
-  description = "Suggested keywords and domains for CloudBrute scanning"
-  value = {
-    suggested_domains = [
-      replace(var.bucket_name, "-", "."),
-      replace(var.bucket_name, "-", ""),
-      length(split("-", var.bucket_name)) > 0 ? split("-", var.bucket_name)[0] : var.bucket_name
-    ]
-    suggested_keywords = ["dev", "test", "staging", "prod", "demo"]
-    bucket_prefixes = [
-      for k, v in var.cloudbrute_demo_buckets : v.prefix
-    ]
-  }
-}
-

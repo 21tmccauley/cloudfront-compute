@@ -5,25 +5,32 @@ export default {
     "./versionA.html",
     "./versionB.html",
     "./edge-computing.html",
-    "./cloudbrute.html",
-    "./infrastructure.html",
-    "./terraform-security.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        'brutal': {
-          'red': '#E63946',
-          'cream': '#F1FAEE',
-          'yellow': '#F1C40F',
-          'gray': '#D8E2DC',
-          'sky': '#A8DADC',
-          'blue': '#457B9D',
-          'navy': '#1D3557',
-          'orange-light': '#F9C74F',
-          'orange': '#F3722C',
-          'teal': '#2A9D8F',
+        'vibrant': {
+          'cyan': '#7DFAFF',
+          'blue': '#3300FF',
+          'yellow': '#FFEC00',
+          'orange': '#FF4910',
+          'turquoise': '#1BEDCA',
+          'pink': '#FF01F6',
+          // Lighter variants for backgrounds
+          'cyan-light': '#B3FDFF',
+          'blue-light': '#8066FF',
+          'yellow-light': '#FFF566',
+          'orange-light': '#FF7A40',
+          'turquoise-light': '#5DF5E8',
+          'pink-light': '#FF4DF9',
+          // Darker variants for text/contrast
+          'cyan-dark': '#4DF8FF',
+          'blue-dark': '#2600CC',
+          'yellow-dark': '#CCBD00',
+          'orange-dark': '#CC3A0D',
+          'turquoise-dark': '#15BEA8',
+          'pink-dark': '#CC01C5',
         }
       },
       animation: {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Button from '../components/Button'
-import { goToHome } from '../utils/navigation'
+import PageLayout from '../components/PageLayout'
 
 export default function EdgeComputingPage() {
   const [activeTab, setActiveTab] = useState('overview')
@@ -72,12 +72,10 @@ function handler(event) {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-400 via-blue-400 to-purple-600">
-      <div className="container mx-auto px-6 py-12">
-        <div className="max-w-7xl mx-auto">
+    <PageLayout>
           {/* Hero Header */}
           <div className="mb-12">
-            <div className="bg-yellow-400 border-4 border-black p-10 shadow-brutal-lg">
+            <div className="bg-vibrant-yellow border-4 border-black p-10 shadow-brutal-lg">
               <div className="text-sm font-bold mb-4 uppercase tracking-wider text-black">
                 CloudFront Edge Computing Demonstration
               </div>
@@ -114,26 +112,29 @@ function handler(event) {
           <div className="mb-8 flex flex-wrap gap-4">
             <Button
               variant="secondary"
-              onClick={goToHome}
+              onClick={() => window.location.href = '/?version=A'}
             >
-              ← Back to Home
+              Try Version A
             </Button>
             <Button
               variant="secondary"
-              onClick={() => window.location.href = '/infrastructure.html'}
+              onClick={() => window.location.href = '/?version=B'}
             >
-              View Infrastructure
+              Try Version B
             </Button>
             <Button
               variant="secondary"
-              onClick={() => window.location.href = '/cloudbrute.html'}
+              onClick={() => {
+                document.cookie = 'ab-test-group=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT'
+                window.location.href = '/'
+              }}
             >
-              CloudBrute Demo
+              Clear Cookie & Reassign
             </Button>
           </div>
 
           {/* Key Concept Banner */}
-          <div className="bg-blue-600 border-4 border-black p-8 mb-12 shadow-brutal">
+          <div className="bg-vibrant-blue border-4 border-black p-8 mb-12 shadow-brutal">
             <div className="flex items-start gap-4">
               <div className="text-5xl">💡</div>
               <div className="flex-1">
@@ -156,8 +157,8 @@ function handler(event) {
               onClick={() => setActiveTab('overview')}
               className={`px-6 py-3 font-black uppercase border-4 border-b-0 border-black transition-all ${
                 activeTab === 'overview'
-                  ? 'bg-yellow-400 text-black shadow-brutal-sm'
-                  : 'bg-white text-black hover:bg-gray-100'
+                  ? 'bg-vibrant-yellow text-black shadow-brutal-sm'
+                  : 'bg-white text-black hover:bg-vibrant-cyan-light'
               }`}
             >
               Overview
@@ -166,8 +167,8 @@ function handler(event) {
               onClick={() => setActiveTab('how-it-works')}
               className={`px-6 py-3 font-black uppercase border-4 border-b-0 border-black transition-all ${
                 activeTab === 'how-it-works'
-                  ? 'bg-yellow-400 text-black shadow-brutal-sm'
-                  : 'bg-white text-black hover:bg-gray-100'
+                  ? 'bg-vibrant-yellow text-black shadow-brutal-sm'
+                  : 'bg-white text-black hover:bg-vibrant-cyan-light'
               }`}
             >
               How It Works
@@ -176,8 +177,8 @@ function handler(event) {
               onClick={() => setActiveTab('code')}
               className={`px-6 py-3 font-black uppercase border-4 border-b-0 border-black transition-all ${
                 activeTab === 'code'
-                  ? 'bg-yellow-400 text-black shadow-brutal-sm'
-                  : 'bg-white text-black hover:bg-gray-100'
+                  ? 'bg-vibrant-yellow text-black shadow-brutal-sm'
+                  : 'bg-white text-black hover:bg-vibrant-cyan-light'
               }`}
             >
               CloudFront Function Code
@@ -186,8 +187,8 @@ function handler(event) {
               onClick={() => setActiveTab('try-it')}
               className={`px-6 py-3 font-black uppercase border-4 border-b-0 border-black transition-all ${
                 activeTab === 'try-it'
-                  ? 'bg-yellow-400 text-black shadow-brutal-sm'
-                  : 'bg-white text-black hover:bg-gray-100'
+                  ? 'bg-vibrant-yellow text-black shadow-brutal-sm'
+                  : 'bg-white text-black hover:bg-vibrant-cyan-light'
               }`}
             >
               Try It Yourself
@@ -206,7 +207,7 @@ function handler(event) {
                 </p>
                 
                 <div className="grid md:grid-cols-2 gap-6 mt-8">
-                  <div className="bg-blue-100 border-4 border-black p-6">
+                  <div className="bg-vibrant-cyan-light border-4 border-black p-6">
                     <h3 className="text-2xl font-black text-black mb-4 uppercase">Traditional Approach</h3>
                     <ul className="space-y-2 text-black font-bold">
                       <li>✗ Requires backend server</li>
@@ -216,7 +217,7 @@ function handler(event) {
                     </ul>
                   </div>
                   
-                  <div className="bg-green-100 border-4 border-black p-6">
+                  <div className="bg-vibrant-turquoise-light border-4 border-black p-6">
                     <h3 className="text-2xl font-black text-black mb-4 uppercase">Edge Computing Approach</h3>
                     <ul className="space-y-2 text-black font-bold">
                       <li>✓ No backend server needed</li>
@@ -231,7 +232,7 @@ function handler(event) {
               <div className="bg-white border-4 border-black p-8 shadow-brutal">
                 <h2 className="text-4xl font-black text-black mb-6 uppercase">This Static Site Architecture</h2>
                 <div className="space-y-6">
-                  <div className="bg-gray-100 border-2 border-black p-6">
+                  <div className="bg-vibrant-cyan-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">Static Files on S3</h3>
                     <p className="text-black font-bold leading-relaxed">
                       All HTML, CSS, and JavaScript files are static files hosted on Amazon S3. 
@@ -239,7 +240,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-gray-100 border-2 border-black p-6">
+                  <div className="bg-vibrant-cyan-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">CloudFront CDN</h3>
                     <p className="text-black font-bold leading-relaxed">
                       CloudFront serves these static files from edge locations worldwide, 
@@ -261,7 +262,7 @@ function handler(event) {
               <div className="bg-white border-4 border-black p-8 shadow-brutal">
                 <h2 className="text-4xl font-black text-black mb-6 uppercase">Benefits of This Approach</h2>
                 <div className="grid md:grid-cols-3 gap-6">
-                  <div className="bg-purple-100 border-2 border-black p-6">
+                  <div className="bg-vibrant-pink-light border-2 border-black p-6">
                     <div className="text-4xl mb-3">⚡</div>
                     <h3 className="text-xl font-black text-black mb-2 uppercase">Ultra-Fast</h3>
                     <p className="text-black font-bold text-sm">
@@ -269,7 +270,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-teal-100 border-2 border-black p-6">
+                  <div className="bg-vibrant-turquoise-light border-2 border-black p-6">
                     <div className="text-4xl mb-3">💰</div>
                     <h3 className="text-xl font-black text-black mb-2 uppercase">Cost-Effective</h3>
                     <p className="text-black font-bold text-sm">
@@ -277,7 +278,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-pink-100 border-2 border-black p-6">
+                  <div className="bg-vibrant-pink-light border-2 border-black p-6">
                     <div className="text-4xl mb-3">🌍</div>
                     <h3 className="text-xl font-black text-black mb-2 uppercase">Global Scale</h3>
                     <p className="text-black font-bold text-sm">
@@ -298,12 +299,12 @@ function handler(event) {
                 <div className="space-y-4">
                   {requestFlow.map((item, index) => (
                     <div key={index} className="flex items-center gap-4">
-                      <div className="flex-shrink-0 w-20 h-20 bg-purple-600 border-4 border-black flex items-center justify-center text-4xl font-black text-white shadow-brutal-sm">
+                      <div className="flex-shrink-0 w-20 h-20 bg-vibrant-pink border-4 border-black flex items-center justify-center text-4xl font-black text-white shadow-brutal-sm">
                         {item.icon}
                       </div>
-                      <div className="flex-1 bg-gray-100 border-4 border-black p-6">
+                      <div className="flex-1 bg-vibrant-cyan-light border-4 border-black p-6">
                         <div className="flex items-center gap-4 mb-2">
-                          <span className="bg-yellow-400 border-2 border-black px-4 py-1 text-sm font-black text-black">
+                          <span className="bg-vibrant-yellow border-2 border-black px-4 py-1 text-sm font-black text-black">
                             STEP {item.step}
                           </span>
                           <h3 className="text-2xl font-black text-black uppercase">{item.title}</h3>
@@ -320,20 +321,20 @@ function handler(event) {
 
               <div className="bg-white border-4 border-black p-8 shadow-brutal">
                 <h2 className="text-4xl font-black text-black mb-6 uppercase">A/B Test Logic Flow</h2>
-                <div className="bg-blue-50 border-2 border-black p-6 mb-6">
+                <div className="bg-vibrant-cyan-light border-2 border-black p-6 mb-6">
                   <p className="text-black font-bold mb-4 text-lg">
                     When a user visits the homepage (/), the CloudFront Function executes with this priority:
                   </p>
                   <ol className="space-y-4 text-black font-bold">
                     <li className="flex items-start gap-3">
-                      <span className="bg-yellow-400 border-2 border-black px-3 py-1 font-black min-w-[40px] text-center">1</span>
+                      <span className="bg-vibrant-yellow border-2 border-black px-3 py-1 font-black min-w-[40px] text-center">1</span>
                       <div>
                         <strong>Manual Override:</strong> If URL has <code className="bg-white px-2 py-1 border border-black">?version=A</code> or <code className="bg-white px-2 py-1 border border-black">?version=B</code>, 
                         the function sets a cookie with that version and redirects. This demonstrates edge computing in action.
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="bg-yellow-400 border-2 border-black px-3 py-1 font-black min-w-[40px] text-center">2</span>
+                      <span className="bg-vibrant-yellow border-2 border-black px-3 py-1 font-black min-w-[40px] text-center">2</span>
                       <div>
                         <strong>Existing Cookie:</strong> If user has an <code className="bg-white px-2 py-1 border border-black">ab-test-group</code> cookie, 
                         the function rewrites the request URI to <code className="bg-white px-2 py-1 border border-black">/versionA.html</code> or <code className="bg-white px-2 py-1 border border-black">/versionB.html</code>. 
@@ -341,7 +342,7 @@ function handler(event) {
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
-                      <span className="bg-yellow-400 border-2 border-black px-3 py-1 font-black min-w-[40px] text-center">3</span>
+                      <span className="bg-vibrant-yellow border-2 border-black px-3 py-1 font-black min-w-[40px] text-center">3</span>
                       <div>
                         <strong>Default Behavior:</strong> If no cookie and no query parameter, the function serves the hub page (<code className="bg-white px-2 py-1 border border-black">index.html</code>). 
                         This allows new visitors to see the site's purposes, and lets presenters control when to demonstrate A/B testing.
@@ -350,7 +351,7 @@ function handler(event) {
                   </ol>
                 </div>
                 
-                <div className="bg-green-50 border-2 border-black p-6">
+                <div className="bg-vibrant-turquoise-light border-2 border-black p-6">
                   <h3 className="text-xl font-black text-black mb-3 uppercase">Cookie Persistence</h3>
                   <p className="text-black font-bold leading-relaxed">
                     Once assigned, the user's version choice is stored in a cookie (<code className="bg-white px-2 py-1 border border-black">ab-test-group</code>) 
@@ -362,11 +363,11 @@ function handler(event) {
 
               <div className="bg-white border-4 border-black p-8 shadow-brutal">
                 <h2 className="text-4xl font-black text-black mb-6 uppercase text-center">Architecture Diagram</h2>
-                <div className="bg-blue-50 border-4 border-black p-8">
+                <div className="bg-vibrant-cyan-light border-4 border-black p-8">
                   <div className="space-y-6">
                     {/* User */}
                     <div className="text-center">
-                      <div className="inline-block bg-purple-400 border-4 border-black p-6 shadow-brutal-sm">
+                      <div className="inline-block bg-vibrant-pink border-4 border-black p-6 shadow-brutal-sm">
                         <div className="text-4xl mb-2">👤</div>
                         <div className="font-black text-black uppercase">User</div>
                         <div className="text-sm font-bold text-black">Visits /</div>
@@ -377,12 +378,12 @@ function handler(event) {
                     
                     {/* CloudFront Edge */}
                     <div className="grid md:grid-cols-2 gap-6">
-                      <div className="bg-blue-400 border-4 border-black p-6 shadow-brutal-sm text-center">
+                      <div className="bg-vibrant-cyan border-4 border-black p-6 shadow-brutal-sm text-center">
                         <div className="text-4xl mb-2">🌍</div>
                         <div className="font-black text-black uppercase mb-2">CloudFront Edge</div>
                         <div className="text-sm font-bold text-black">200+ locations</div>
                       </div>
-                      <div className="bg-yellow-400 border-4 border-black p-6 shadow-brutal-sm text-center">
+                      <div className="bg-vibrant-yellow border-4 border-black p-6 shadow-brutal-sm text-center">
                         <div className="text-4xl mb-2">⚡</div>
                         <div className="font-black text-black uppercase mb-2">CloudFront Function</div>
                         <div className="text-sm font-bold text-black">&lt; 1ms execution</div>
@@ -394,7 +395,7 @@ function handler(event) {
                     
                     {/* S3 */}
                     <div className="text-center">
-                      <div className="inline-block bg-green-400 border-4 border-black p-6 shadow-brutal-sm">
+                      <div className="inline-block bg-vibrant-turquoise border-4 border-black p-6 shadow-brutal-sm">
                         <div className="text-4xl mb-2">📦</div>
                         <div className="font-black text-black uppercase mb-2">Amazon S3</div>
                         <div className="text-sm font-bold text-black">Static files</div>
@@ -406,7 +407,7 @@ function handler(event) {
                     
                     {/* Response */}
                     <div className="text-center">
-                      <div className="inline-block bg-purple-400 border-4 border-black p-6 shadow-brutal-sm">
+                      <div className="inline-block bg-vibrant-pink border-4 border-black p-6 shadow-brutal-sm">
                         <div className="text-4xl mb-2">✅</div>
                         <div className="font-black text-black uppercase">Static HTML Delivered</div>
                         <div className="text-sm font-bold text-black">No backend involved</div>
@@ -447,7 +448,7 @@ function handler(event) {
               <div className="bg-white border-4 border-black p-8 shadow-brutal">
                 <h2 className="text-4xl font-black text-black mb-6 uppercase">Code Explanation</h2>
                 <div className="space-y-6">
-                  <div className="bg-blue-50 border-2 border-black p-6">
+                  <div className="bg-vibrant-cyan-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">1. Check Query Parameters</h3>
                     <p className="text-black font-bold leading-relaxed">
                       If the URL has <code className="bg-white px-2 py-1 border border-black">?version=A</code> or <code className="bg-white px-2 py-1 border border-black">?version=B</code>, 
@@ -455,7 +456,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-green-50 border-2 border-black p-6">
+                  <div className="bg-vibrant-turquoise-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">2. Check Existing Cookie</h3>
                     <p className="text-black font-bold leading-relaxed">
                       If the user already has an <code className="bg-white px-2 py-1 border border-black">ab-test-group</code> cookie, 
@@ -464,7 +465,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-purple-50 border-2 border-black p-6">
+                  <div className="bg-vibrant-pink-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">3. Random Assignment</h3>
                     <p className="text-black font-bold leading-relaxed">
                       If there's no cookie and no query parameter, it randomly assigns A or B (50/50 split), 
@@ -478,7 +479,7 @@ function handler(event) {
               <div className="bg-white border-4 border-black p-8 shadow-brutal">
                 <h2 className="text-4xl font-black text-black mb-6 uppercase">CloudFront Function Limits</h2>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-gray-100 border-2 border-black p-6">
+                  <div className="bg-vibrant-cyan-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">Runtime</h3>
                     <ul className="space-y-2 text-black font-bold text-sm">
                       <li>• cloudfront-js-2.0 runtime</li>
@@ -489,7 +490,7 @@ function handler(event) {
                     </ul>
                   </div>
                   
-                  <div className="bg-gray-100 border-2 border-black p-6">
+                  <div className="bg-vibrant-cyan-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">Performance</h3>
                     <ul className="space-y-2 text-black font-bold text-sm">
                       <li>• &lt; 1ms execution time</li>
@@ -515,7 +516,7 @@ function handler(event) {
                 </p>
                 
                 <div className="grid md:grid-cols-2 gap-6 mb-8">
-                  <div className="bg-blue-400 border-4 border-black p-8 shadow-brutal text-center">
+                  <div className="bg-vibrant-cyan border-4 border-black p-8 shadow-brutal text-center">
                     <h3 className="text-3xl font-black text-black mb-4 uppercase">Version A</h3>
                     <p className="text-black font-bold mb-6">
                       See what Version A looks like
@@ -529,7 +530,7 @@ function handler(event) {
                     </Button>
                   </div>
                   
-                  <div className="bg-pink-400 border-4 border-black p-8 shadow-brutal text-center">
+                  <div className="bg-vibrant-pink border-4 border-black p-8 shadow-brutal text-center">
                     <h3 className="text-3xl font-black text-black mb-4 uppercase">Version B</h3>
                     <p className="text-black font-bold mb-6">
                       See what Version B looks like
@@ -543,7 +544,7 @@ function handler(event) {
                     </Button>
                   </div>
                   
-                  <div className="bg-green-400 border-4 border-black p-8 shadow-brutal text-center md:col-span-2">
+                  <div className="bg-vibrant-turquoise border-4 border-black p-8 shadow-brutal text-center md:col-span-2">
                     <h3 className="text-3xl font-black text-black mb-4 uppercase">Automatic Assignment</h3>
                     <p className="text-black font-bold mb-6">
                       Visit the homepage to see automatic edge computing assignment in action!
@@ -588,7 +589,7 @@ function handler(event) {
               <div className="bg-white border-4 border-black p-8 shadow-brutal">
                 <h2 className="text-4xl font-black text-black mb-6 uppercase">Test the Edge Computing Behavior</h2>
                 <div className="space-y-4">
-                  <div className="bg-blue-50 border-2 border-black p-6">
+                  <div className="bg-vibrant-cyan-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">Step 1: Visit Homepage (No Cookie)</h3>
                     <p className="text-black font-bold mb-4">
                       Go to <code className="bg-white px-2 py-1 border border-black">/</code> - you'll see the hub page. 
@@ -596,7 +597,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-green-50 border-2 border-black p-6">
+                  <div className="bg-vibrant-turquoise-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">Step 2: Set Cookie via Query Param</h3>
                     <p className="text-black font-bold mb-4">
                       Visit <code className="bg-white px-2 py-1 border border-black">/?version=A</code> or <code className="bg-white px-2 py-1 border border-black">/?version=B</code>. 
@@ -604,7 +605,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-purple-50 border-2 border-black p-6">
+                  <div className="bg-vibrant-pink-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">Step 3: Cookie Persistence</h3>
                     <p className="text-black font-bold mb-4">
                       Now visit <code className="bg-white px-2 py-1 border border-black">/</code> again - you'll see the same version because the cookie persists. 
@@ -612,7 +613,7 @@ function handler(event) {
                     </p>
                   </div>
                   
-                  <div className="bg-orange-50 border-2 border-black p-6">
+                  <div className="bg-vibrant-orange-light border-2 border-black p-6">
                     <h3 className="text-xl font-black text-black mb-3 uppercase">Step 4: Clear Cookie (Optional)</h3>
                     <p className="text-black font-bold">
                       Open browser developer tools (F12), clear the <code className="bg-white px-2 py-1 border border-black">ab-test-group</code> cookie, 
@@ -645,9 +646,7 @@ function handler(event) {
               </div>
             </div>
           )}
-        </div>
-      </div>
-    </div>
+    </PageLayout>
   )
 }
 
